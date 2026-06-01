@@ -1,0 +1,372 @@
+Domain,Event Name,Description,Has Properties,Properties Example
+"AUTH","RESEND_BUTTON_CLICK","Fired when resend button is clicked on OTP page",Yes,"{
+  ""method"": ""EMAIL""
+}"
+"AUTH","OTP_SUBMITTED","Fired when OTP is submitted and further verification is needed",Yes,"{
+  ""status"": ""email_pending"",
+  ""method"": ""MOBILE""
+}"
+"AUTH","OTP_VERIFICATION_SUCCESS","Fired when OTP is verified successfully",Yes,"{
+  ""status"": ""success"",
+  ""method"": ""EMAIL"",
+  ""identifier"": ""user@example.com""
+}"
+"AUTH","OTP_VERIFICATION_FAILED","Fired when OTP verification fails across any role",Yes,"{
+  ""errorCode"": ""INVALID_OTP"",
+  ""errorMessage"": ""OTP expired""
+}"
+"AUTH","LOGIN_SUCCESS","Fired when full authentication is complete (both OTP channels verified)",Yes,"{
+  ""method"": ""EMAIL""
+}"
+"AUTH","DISTRIBUTOR_LOGIN_SUCCESS","Fired when a distributor successfully logs in and OTP is verified",Yes,"{
+  ""userId"": ""dist_123"",
+  ""loginMethod"": ""EMAIL""
+}"
+"AUTH","INVESTOR_LOGIN_SUCCESS","Fired when an investor successfully logs in and OTP is verified",Yes,"{
+  ""userId"": ""inv_123"",
+  ""loginMethod"": ""EMAIL""
+}"
+"AUTH","RM_LOGIN_SUCCESS","Fired when an RM (Relationship Manager) successfully logs in and OTP is verified",Yes,"{
+  ""userId"": ""rm_123"",
+  ""loginMethod"": ""EMAIL""
+}"
+"AUTH","YUBI_RM_LOGIN_SUCCESS","Fired when a Yubi RM successfully logs in and OTP is verified",Yes,"{
+  ""userId"": ""yubi_rm_123"",
+  ""loginMethod"": ""EMAIL""
+}"
+"FIXED_DEPOSIT","FD_DASHBOARD_VIEWED","Fired when the Fixed Deposit dashboard page is viewed",No,"{}"
+"FIXED_DEPOSIT","FD_EXPLORE_VIEWED","Fired when the FD explore/browse page is viewed",No,"{}"
+"FIXED_DEPOSIT","FD_DETAIL_VIEWED","Fired when an FD issuer detail page is viewed",Yes,"{
+  ""issuerName"": ""Bajaj Finance""
+}"
+"FIXED_DEPOSIT","FD_BOOKING_VIEWED","Fired when the FD booking form page is viewed",No,"{}"
+"FIXED_DEPOSIT","FD_ORDERS_VIEWED","Fired when the FD orders history page is viewed",No,"{}"
+"FIXED_DEPOSIT","FD_SCHEME_FILTER_APPLIED","Fired when user applies a filter on the FD explore page",Yes,"{
+  ""filterTag"": ""SC""
+}"
+"FIXED_DEPOSIT","FD_CLIENT_INVITE_INITIATED","Fired when RM clicks Send Invite for a client on the FD dashboard",Yes,"{
+  ""clientId"": ""client-uuid-123""
+}"
+"FIXED_DEPOSIT","FD_CLIENT_INVITE_SUCCESS","Fired when the send-invite API call returns 200",Yes,"{
+  ""clientId"": ""client-uuid-123""
+}"
+"FIXED_DEPOSIT","FD_CLIENT_INVITE_FAILED","Fired when the send-invite API call returns an error",Yes,"{
+  ""clientId"": ""client-uuid-123"",
+  ""errorCode"": ""404""
+}"
+"FIXED_DEPOSIT","FD_BOOKING_INITIATED","Fired when RM submits the FD booking form (before API calls)",Yes,"{
+  ""clientId"": ""client-uuid-123"",
+  ""issuerName"": ""Bajaj Finance"",
+  ""investmentAmount"": 100000,
+  ""tenure"": 365,
+  ""interestPayout"": ""MONTHLY""
+}"
+"FIXED_DEPOSIT","FD_BOOKING_SUCCESS","Fired when both /create and /initiate-partner-handoff succeed",Yes,"{
+  ""clientId"": ""client-uuid-123"",
+  ""issuerName"": ""Bajaj Finance"",
+  ""fdId"": ""fd-uuid-456"",
+  ""investmentId"": ""inv-uuid-789""
+}"
+"FIXED_DEPOSIT","FD_BOOKING_FAILED","Fired when either /create or /initiate-partner-handoff fails",Yes,"{
+  ""clientId"": ""client-uuid-123"",
+  ""issuerName"": ""Bajaj Finance"",
+  ""errorCode"": ""500"",
+  ""failedStep"": ""CREATE""
+}"
+"FIXED_DEPOSIT","FD_SCHEMES_LOAD_FAILED","Fired when the fetchSchemes background load fails",Yes,"{
+  ""errorCode"": ""NETWORK_ERROR""
+}"
+"FIXED_DEPOSIT","FD_DETAIL_LOAD_FAILED","Fired when fetchIssuerDetails or fetchTenureRates fails",Yes,"{
+  ""issuerName"": ""Bajaj Finance"",
+  ""errorCode"": ""500"",
+  ""failedStep"": ""ISSUER_DETAILS""
+}"
+"FIXED_DEPOSIT","FD_ORDERS_LOAD_FAILED","Fired when the fetchOrders background load fails",Yes,"{
+  ""errorCode"": ""NETWORK_ERROR""
+}"
+"INVESTOR","INVESTOR_DASHBOARD_PAGE_VIEWED","Fired when the RM views the investor dashboard (client list)",No,"{}"
+"INVESTOR","INVESTOR_ADD_PAN_STEP_VIEWED","Fired when the PAN verification step of the add-investor wizard is shown",No,"{}"
+"INVESTOR","INVESTOR_ADD_DETAILS_STEP_VIEWED","Fired when the client details form step of the add-investor wizard is shown",Yes,"{
+  ""clientType"": ""INDIVIDUAL""
+}"
+"INVESTOR","INVESTOR_ADD_PRODUCT_STEP_VIEWED","Fired when the product selection step of the add-investor wizard is shown",Yes,"{
+  ""clientId"": ""client-uuid-123"",
+  ""clientType"": ""INDIVIDUAL""
+}"
+"INVESTOR","INVESTOR_CLIENT_SUBMIT_INITIATED","Fired when RM submits the investor client details form (before API call)",Yes,"{
+  ""clientType"": ""INDIVIDUAL""
+}"
+"INVESTOR","INVESTOR_CLIENT_SUBMIT_SUCCESS","Fired when the client onboarding API returns successfully",Yes,"{
+  ""clientId"": ""client-uuid-123"",
+  ""clientType"": ""INDIVIDUAL""
+}"
+"INVESTOR","INVESTOR_CLIENT_SUBMIT_FAILED","Fired when the client onboarding API returns an error",Yes,"{
+  ""errorCode"": ""409"",
+  ""clientType"": ""INDIVIDUAL""
+}"
+"INVESTOR","INVESTOR_PRODUCT_PREFERENCE_INITIATED","Fired when RM submits product preferences for a client (before API call)",Yes,"{
+  ""clientId"": ""client-uuid-123"",
+  ""products"": [
+    ""FD"",
+    ""MF""
+  ],
+  ""productCount"": 2
+}"
+"INVESTOR","INVESTOR_PRODUCT_PREFERENCE_SUCCESS","Fired when the product preferences API returns successfully",Yes,"{
+  ""clientId"": ""client-uuid-123"",
+  ""products"": [
+    ""FD"",
+    ""MF""
+  ],
+  ""productCount"": 2
+}"
+"INVESTOR","INVESTOR_PRODUCT_PREFERENCE_FAILED","Fired when the product preferences API returns an error",Yes,"{
+  ""errorCode"": ""400"",
+  ""clientId"": ""client-uuid-123""
+}"
+"INVESTOR","INVESTOR_INVITE_INITIATED","Fired when the system begins sending an onboarding invite to the investor",Yes,"{
+  ""clientId"": ""client-uuid-123""
+}"
+"INVESTOR","INVESTOR_INVITE_SUCCESS","Fired when the send-invite API call returns successfully",Yes,"{
+  ""clientId"": ""client-uuid-123""
+}"
+"INVESTOR","INVESTOR_INVITE_FAILED","Fired when the send-invite API call returns an error",Yes,"{
+  ""errorCode"": ""404"",
+  ""clientId"": ""client-uuid-123""
+}"
+"TEAM_MEMBERS","TEAM_MEMBERS_PAGE_VIEW","Fired when the Team Members management page is viewed",No,"{}"
+"TEAM_MEMBERS","TEAM_MEMBER_INVITE_INITIATED","Fired when admin submits the Add Team Member form (before API calls)",Yes,"{
+  ""role"": ""RM""
+}"
+"TEAM_MEMBERS","TEAM_MEMBER_INVITE_SUCCESS","Fired when user creation and invitation email both succeed",Yes,"{
+  ""role"": ""RM""
+}"
+"TEAM_MEMBERS","TEAM_MEMBER_INVITE_FAILED","Fired when user creation or invitation email fails",Yes,"{
+  ""errorCode"": ""CONFLICT"",
+  ""role"": ""RM""
+}"
+"TEAM_MEMBERS","TEAM_MEMBER_UPDATE_INITIATED","Fired when admin submits the Edit Team Member form (before API call)",Yes,"{
+  ""userId"": ""user-uuid-123""
+}"
+"TEAM_MEMBERS","TEAM_MEMBER_UPDATE_SUCCESS","Fired when the team member update API call returns successfully",Yes,"{
+  ""userId"": ""user-uuid-123""
+}"
+"TEAM_MEMBERS","TEAM_MEMBER_UPDATE_FAILED","Fired when the team member update API call returns an error",Yes,"{
+  ""errorCode"": ""NOT_FOUND"",
+  ""userId"": ""user-uuid-123""
+}"
+"TEAM_MEMBERS","TEAM_MEMBERS_LIST_LOAD_FAILED","Fired when the paginated team members list fails to load",Yes,"{
+  ""errorCode"": ""NETWORK_ERROR""
+}"
+"INVESTOR_COMING_SOON","INVESTOR_COMING_SOON_PAGE_VIEWED","Fired when an investor lands on the coming-soon holding page",Yes,"{
+  ""variant"": ""with_distributor""
+}"
+"INVESTOR_COMING_SOON","INVESTOR_COMING_SOON_CONTACT_EMAIL_CLICKED","Fired when the investor clicks the support email link on the coming-soon page (no-distributor variant only)",No,"{}"
+"KYC","KYC_PAN_PAGE_VIEW","Fired when the KYC PAN verification page is viewed",No,"{}"
+"KYC","KYC_PAN_SUBMIT_INITIATED","Fired when user initiates PAN verification",Yes,"{
+  ""source"": ""kyc_pan_step""
+}"
+"KYC","KYC_PAN_VERIFY_SUCCESS","Fired when PAN verification is successful",Yes,"{
+  ""name"": ""RAHUL TRADERS""
+}"
+"KYC","KYC_PAN_VERIFY_FAILED","Fired when PAN verification fails",Yes,"{
+  ""errorCode"": ""INVALID_PAN"",
+  ""errorMessage"": ""Invalid PAN format""
+}"
+"KYC","KYC_ENTITY_PAGE_VIEW","Fired when the KYC entity creation page is viewed",No,"{}"
+"KYC","KYC_ENTITY_SUBMIT_INITIATED","Fired when user initiates entity creation",Yes,"{
+  ""source"": ""kyc_entity_step"",
+  ""businessType"": ""PRIVATE_LIMITED""
+}"
+"KYC","KYC_ENTITY_CREATE_SUCCESS","Fired when entity creation is successful",Yes,"{
+  ""entityId"": ""ent_123456"",
+  ""businessType"": ""PRIVATE_LIMITED""
+}"
+"KYC","KYC_ENTITY_CREATE_FAILED","Fired when entity creation fails",Yes,"{
+  ""errorCode"": ""ENTITY_EXISTS"",
+  ""errorMessage"": ""Entity with PAN already exists""
+}"
+"KYC","KYC_DOCUMENT_REMINDER_PAGE_VIEW","Fired when document reminder screen is viewed",No,"{}"
+"KYC","KYC_DOCUMENT_REMINDER_AUTO_REDIRECT","Fired when timer expires and auto-redirects to address verification",No,"{}"
+"KYC","KYC_DOCUMENT_REMINDER_SKIP","Fired when user skips the document reminder screen",Yes,"{
+  ""timeRemaining"": 10
+}"
+"KYC","KYC_ADDRESS_PAGE_VIEW","Fired when the KYC address verification page is viewed",No,"{}"
+"KYC","KYC_ADDRESS_METHOD_SELECTED","Fired when user selects a verification method",Yes,"{
+  ""method"": ""CIN""
+}"
+"KYC","KYC_CIN_SUBMIT_INITIATED","Fired when user initiates CIN verification",Yes,"{
+  ""source"": ""kyc_address_cin_step""
+}"
+"KYC","KYC_CIN_VERIFY_SUCCESS","Fired when CIN verification is successful",Yes,"{
+  ""kycItemId"": ""3fa85f64-5717-4562-b3fc-2c963f66afa6""
+}"
+"KYC","KYC_CIN_VERIFY_FAILED","Fired when CIN verification fails",Yes,"{
+  ""errorCode"": ""INVALID_CIN"",
+  ""errorMessage"": ""Invalid CIN format""
+}"
+"KYC","KYC_ADDRESS_CIN_FETCH_SUCCESS","Fired when CIN address data is fetched successfully",Yes,"{
+  ""kycItemId"": ""3fa85f64-5717-4562-b3fc-2c963f66afa6"",
+  ""companyName"": ""RAHUL TRADERS PVT LTD""
+}"
+"KYC","KYC_ADDRESS_CIN_FETCH_FAILED","Fired when CIN address data fetch fails",Yes,"{
+  ""errorCode"": ""FETCH_ERROR"",
+  ""errorMessage"": ""Failed to fetch address data""
+}"
+"KYC","KYC_ADDRESS_SUBMIT_INITIATED","Fired when user initiates address submission",Yes,"{
+  ""source"": ""kyc_address_step"",
+  ""method"": ""CIN""
+}"
+"KYC","KYC_ADDRESS_SUBMIT_SUCCESS","Fired when address submission is successful",Yes,"{
+  ""kycItemId"": ""3fa85f64-5717-4562-b3fc-2c963f66afa6"",
+  ""method"": ""CIN""
+}"
+"KYC","KYC_ADDRESS_SUBMIT_FAILED","Fired when address submission fails",Yes,"{
+  ""errorCode"": ""VALIDATION_ERROR"",
+  ""errorMessage"": ""Invalid address data"",
+  ""method"": ""CIN""
+}"
+"KYC","KYC_ADDRESS_DIGILOCKER_INITIATED","Fired when user starts Digilocker address verification",No,"{}"
+"KYC","KYC_ADDRESS_DIGILOCKER_FETCH_INITIATED","Fired when Digilocker address verification fetch is initiated",Yes,"{
+  ""kycItemId"": ""3fa85f64-5717-4562-b3fc-2c963f66afa6""
+}"
+"KYC","KYC_ADDRESS_DIGILOCKER_FETCH_SUCCESS","Fired when Digilocker address verification fetch succeeds",Yes,"{
+  ""kycItemId"": ""3fa85f64-5717-4562-b3fc-2c963f66afa6""
+}"
+"KYC","KYC_BANK_PAGE_VIEW","Fired when the KYC bank verification page is viewed",No,"{}"
+"KYC","KYC_BANK_METHOD_SELECTED","Fired when user selects a bank verification method",Yes,"{
+  ""method"": ""PENNY_DROP""
+}"
+"KYC","KYC_BANK_SUBMIT_INITIATED","Fired when user initiates bank verification",Yes,"{
+  ""source"": ""kyc_bank_penny_drop"",
+  ""method"": ""PENNY_DROP""
+}"
+"KYC","KYC_BANK_VERIFY_SUCCESS","Fired when bank verification is successful",Yes,"{
+  ""kycItemId"": ""3fa85f64-5717-4562-b3fc-2c963f66afa6"",
+  ""method"": ""PENNY_DROP""
+}"
+"KYC","KYC_BANK_VERIFY_FAILED","Fired when bank verification fails",Yes,"{
+  ""errorCode"": ""VALIDATION_ERROR"",
+  ""errorMessage"": ""Invalid bank details"",
+  ""method"": ""PENNY_DROP""
+}"
+"KYC","KYC_BANK_NAVIGATE_TERMS","Fired when user is navigated to Terms & Conditions after bank verification",No,"{}"
+"KYC","KYC_BANK_DIGITAL_FAILED_REDIRECT_MANUAL","Fired when digital verification fails and user is redirected to manual flow",No,"{}"
+"KYC","KYC_TERMS_PAGE_VIEW","Fired when the KYC terms & conditions page is viewed",No,"{}"
+"KYC","KYC_TERMS_SUBMIT_INITIATED","Fired when user initiates consent submission",Yes,"{
+  ""entityId"": ""ent_123456"",
+  ""source"": ""kyc_terms""
+}"
+"KYC","KYC_TERMS_SUBMIT_SUCCESS","Fired when terms consent submission succeeds",Yes,"{
+  ""entityId"": ""ent_123456""
+}"
+"KYC","KYC_TERMS_SUBMIT_FAILED","Fired when terms consent submission fails",Yes,"{
+  ""entityId"": ""ent_123456"",
+  ""errorCode"": ""VALIDATION_ERROR"",
+  ""errorMessage"": ""Invalid consent payload""
+}"
+"LOGIN","LOGIN_PAGE_VIEW","Fired when the login page is viewed",No,"{}"
+"LOGIN","LOGIN_INPUT_START","Fired when the login input field is focused",No,"{}"
+"LOGIN","LOGIN_INPUT_COMPLETE","Fired when the login input field loses focus",No,"{}"
+"LOGIN","LOGIN_INITIATED","Fired when a user initiates the login process",Yes,"{
+  ""loginMethod"": ""EMAIL"",
+  ""source"": ""login_page""
+}"
+"LOGIN","LOGIN_OTP_SENT","Fired when login API succeeds and OTP has been dispatched to the user",Yes,"{
+  ""userId"": ""user_123"",
+  ""loginMethod"": ""EMAIL"",
+  ""timestamp"": ""2024-01-15T10:30:00Z""
+}"
+"LOGIN","LOGIN_FAILED","Fired when a user login attempt fails",Yes,"{
+  ""errorCode"": ""INVALID_CREDENTIALS"",
+  ""errorMessage"": ""Invalid email or password"",
+  ""loginMethod"": ""EMAIL""
+}"
+"LOGOUT","LOGOUT_INITIATED","Fired when the logout flow begins, before the API call is made",No,"{}"
+"LOGOUT","LOGOUT_SUCCESS","Fired when the logout API call returns successfully",No,"{}"
+"LOGOUT","LOGOUT_FAILED","Fired when the logout API call returns an error (user is still redirected)",Yes,"{
+  ""errorCode"": ""NETWORK_ERROR""
+}"
+"LOGOUT","DISTRIBUTOR_LOGOUT_INITIATED","Fired when a distributor initiates logout",No,"{}"
+"LOGOUT","DISTRIBUTOR_LOGOUT_SUCCESS","Fired when a distributor logout is successful",No,"{}"
+"LOGOUT","DISTRIBUTOR_LOGOUT_FAILED","Fired when a distributor logout fails",Yes,"{
+  ""errorCode"": ""NETWORK_ERROR""
+}"
+"LOGOUT","INVESTOR_LOGOUT_INITIATED","Fired when an investor initiates logout",No,"{}"
+"LOGOUT","INVESTOR_LOGOUT_SUCCESS","Fired when an investor logout is successful",No,"{}"
+"LOGOUT","INVESTOR_LOGOUT_FAILED","Fired when an investor logout fails",Yes,"{
+  ""errorCode"": ""NETWORK_ERROR""
+}"
+"LOGOUT","RM_LOGOUT_INITIATED","Fired when an RM (Relationship Manager) initiates logout",No,"{}"
+"LOGOUT","RM_LOGOUT_SUCCESS","Fired when an RM logout is successful",No,"{}"
+"LOGOUT","RM_LOGOUT_FAILED","Fired when an RM logout fails",Yes,"{
+  ""errorCode"": ""NETWORK_ERROR""
+}"
+"LOGOUT","YUBI_RM_LOGOUT_INITIATED","Fired when a Yubi RM initiates logout",No,"{}"
+"LOGOUT","YUBI_RM_LOGOUT_SUCCESS","Fired when a Yubi RM logout is successful",No,"{}"
+"LOGOUT","YUBI_RM_LOGOUT_FAILED","Fired when a Yubi RM logout fails",Yes,"{
+  ""errorCode"": ""NETWORK_ERROR""
+}"
+"LOGOUT","SWITCH_PROFILE","Fired when user switches profile/role",No,"{}"
+"MUTUAL_FUNDS","MF_PAGE_VIEWED","Fired when the investor lands on the Mutual Funds page",No,"{}"
+"MUTUAL_FUNDS","MF_STATUS_LOADED","Fired when the initial MF status fetch returns a known state, indicating which screen the investor sees",Yes,"{
+  ""status"": ""redirect_ready""
+}"
+"MUTUAL_FUNDS","MF_STATUS_LOAD_FAILED","Fired when the initial MF status fetch returns a generic API error",Yes,"{
+  ""errorCode"": ""NETWORK_ERROR""
+}"
+"MUTUAL_FUNDS","MF_ONBOARDING_INITIATED","Fired when the investor clicks Start Onboarding, before the API call is made",No,"{}"
+"MUTUAL_FUNDS","MF_ONBOARDING_SUCCESS","Fired when the MF onboarding API call returns successfully",No,"{}"
+"MUTUAL_FUNDS","MF_ONBOARDING_FAILED","Fired when the MF onboarding API call returns an error",Yes,"{
+  ""errorCode"": ""400""
+}"
+"MUTUAL_FUNDS","MF_REDIRECT_CONTINUED","Fired when the investor clicks Continue to open the MF portal in a new tab",No,"{}"
+"PAYMENT_STATUS","PAYMENT_STATUS_PAGE_VIEW","Fired when the Payment Status page is viewed",No,"{}"
+"PAYMENT_STATUS","PAYMENT_STATUS_POLL_SUCCESS","Fired when payment status polling resolves with a final status",Yes,"{
+  ""status"": ""SUCCESS""
+}"
+"PAYMENT_STATUS","PAYMENT_STATUS_POLL_TIMEOUT","Fired when payment status polling times out before a final status is reached",No,"{}"
+"PAYMENT_STATUS","PAYMENT_STATUS_POLL_FAILED","Fired when payment status polling fails due to a network or API error",No,"{}"
+"REDIRECT","REDIRECT_PAGE_VIEW","Fired when a user lands on the /redirect page to process a redirect link",No,"{}"
+"REDIRECT","REDIRECT_TOKEN_RESOLVE_INITIATED","Fired when the app starts resolving a redirect token, before the API call",No,"{}"
+"REDIRECT","REDIRECT_TOKEN_RESOLVE_SUCCESS","Fired when the redirect token is successfully resolved and the action is known",Yes,"{
+  ""action"": ""fd_pay""
+}"
+"REDIRECT","REDIRECT_TOKEN_RESOLVE_FAILED","Fired when the token resolve API call fails for any reason, including 401",Yes,"{
+  ""errorCode"": ""404""
+}"
+"REDIRECT","REDIRECT_TOKEN_EXPIRED","Fired when the token resolves successfully but has already expired",Yes,"{
+  ""action"": ""client_onboard""
+}"
+"REDIRECT","REDIRECT_UNAUTHORIZED","Fired when a 401 is received and the OTP re-authentication flow is triggered",No,"{}"
+"REDIRECT","REDIRECT_NAVIGATION_TRIGGERED","Fired immediately before window.location.replace() is called — confirms the redirect completed",Yes,"{
+  ""action"": ""fd_pay""
+}"
+"REDIRECT","REDIRECT_STRATEGY_FAILED","Fired when strategy execution fails after token resolution (e.g. Fixerra API error, missing fdId)",Yes,"{
+  ""action"": ""fd_pay"",
+  ""errorCode"": ""NETWORK_ERROR""
+}"
+"REDIRECT","REDIRECT_OTP_INITIATE_INITIATED","Fired when the app starts the OTP login flow after a 401 redirect response",Yes,"{
+  ""partyType"": ""ENTITY""
+}"
+"REDIRECT","REDIRECT_OTP_INITIATE_SUCCESS","Fired when OTP is successfully sent and user is redirected to verify-otp page",Yes,"{
+  ""otpDeliveryMethod"": ""SMS""
+}"
+"REDIRECT","REDIRECT_OTP_INITIATE_FAILED","Fired when the OTP initiation API call fails",Yes,"{
+  ""errorCode"": ""NETWORK_ERROR""
+}"
+"SIGNUP","SIGNUP_PAGE_VIEW","Fired when the signup page is viewed",No,"{}"
+"SIGNUP","SIGNUP_STARTED","Fired when a user initiates the signup process",Yes,"{
+  ""signupMethod"": ""EMAIL""
+}"
+"SIGNUP","SIGNUP_EDIT_CLICKED","Fired when a user clicks edit during signup process",No,"{}"
+"SIGNUP","SIGNUP_SUCCESS","Fired when a user successfully completes signup",Yes,"{
+  ""userId"": ""user_123"",
+  ""signupMethod"": ""EMAIL""
+}"
+"SIGNUP","SIGNUP_FAILED","Fired when signup API fails",Yes,"{
+  ""errorCode"": ""USER_EXISTS"",
+  ""signupMethod"": ""EMAIL""
+}"
+"VERIFY_PHONE","VERIFY_PHONE_PAGE_VIEW","Fired when the verify phone page is viewed",No,"{}"
+"VERIFY_EMAIL","VERIFY_EMAIL_PAGE_VIEW","Fired when the verify email page is viewed",No,"{}"

@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,80538,e=>{"use strict";var t=e.i(31242),o=e.i(31802),c=e.i(69322);function i(){let e,i=(0,o.c)(1);return i[0]===Symbol.for("react.memo_cache_sentinel")?(e=(0,t.jsx)(c.PageLoader,{}),i[0]=e):e=i[0],e}e.s(["default",()=>i])}]);
