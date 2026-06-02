@@ -3,7 +3,7 @@
 3:I[83781,["/yubi-markets-Prototype/_next/static/chunks/350ba592c48aa3f8.js","/yubi-markets-Prototype/_next/static/chunks/722528ce5027c4d5.js","/yubi-markets-Prototype/_next/static/chunks/cfdfb53dc07d228d.js","/yubi-markets-Prototype/_next/static/chunks/1aaefbd32a930aa0.js","/yubi-markets-Prototype/_next/static/chunks/ae3a5ba626708563.js","/yubi-markets-Prototype/_next/static/chunks/d9bbe35480561293.js","/yubi-markets-Prototype/_next/static/chunks/e33c5d5dc49c3a5b.js","/yubi-markets-Prototype/_next/static/chunks/253493dde1f1f631.js","/yubi-markets-Prototype/_next/static/chunks/5a8da41f553d1466.js"],"default"]
 6:I[68345,["/yubi-markets-Prototype/_next/static/chunks/5c12540bb6b7c314.js","/yubi-markets-Prototype/_next/static/chunks/8fbe02b189a55190.js"],"OutletBoundary"]
 7:"$Sreact.suspense"
-0:{"buildId":"mLEm2il94GnCEf63oG4Ea","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/yubi-markets-Prototype/_next/static/chunks/5a8da41f553d1466.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
+0:{"buildId":"PDUBWDQQZI3AyTELhlVsT","rsc":["$","$1","c",{"children":[["$","$L2",null,{"Component":"$3","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@4","$@5"]}}],[["$","script","script-0",{"src":"/yubi-markets-Prototype/_next/static/chunks/5a8da41f553d1466.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"loading":null,"isPartial":false}
 4:{}
 5:{}
 8:null
