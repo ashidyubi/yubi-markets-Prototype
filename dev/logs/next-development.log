@@ -1,6 +1,0 @@
-[00:05:26.526] Server  ERROR   ⨯ Error: ENOENT: no such file or directory, open '/Users/ashid.shaji/yubimarkets-vista-web/apps/web/build/dev/server/app/mutual-funds/portfolio/page/build-manifest.json'
-[00:05:29.530] Server  LOG     ○ Compiling /_error ...
-[00:08:45.752] Server  ERROR   ⨯ Error: ENOENT: no such file or directory, open '/Users/ashid.shaji/yubimarkets-vista-web/apps/web/build/dev/server/app/mutual-funds/portfolio/page/build-manifest.json'
-[00:09:06.894] Server  ERROR   ⨯ Error: ENOENT: no such file or directory, open '/Users/ashid.shaji/yubimarkets-vista-web/apps/web/build/dev/server/app/mutual-funds/portfolio/page/build-manifest.json'
-[00:09:08.244] Server  ERROR   ⨯ Error: ENOENT: no such file or directory, open '/Users/ashid.shaji/yubimarkets-vista-web/apps/web/build/dev/server/app/mutual-funds/portfolio/page/build-manifest.json'
-[00:09:11.700] Server  ERROR   ⨯ Error: ENOENT: no such file or directory, open '/Users/ashid.shaji/yubimarkets-vista-web/apps/web/build/dev/server/app/mutual-funds/portfolio/page/build-manifest.json'
